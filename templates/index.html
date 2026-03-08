@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>AI Sketch Generator</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    </head>
+
+    <body>
+        <div class="container">
+            <h1>AI Pencil Sketch Generator</h1>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="image" required>
+                <button type="submit">Generate Sketch</button>
+            </form>
+            {% if sketch %}
+            <div class="result">
+                <h2>Sketch Result</h2>
+                <img src="{{sketch}}" width="400">
+                <br>
+                <a href="{{sketch}}" download>
+                    <button>Download Sketch</button>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </body>
+</html>
